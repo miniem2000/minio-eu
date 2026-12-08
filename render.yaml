@@ -4,8 +4,10 @@ services:
   region: frankfurt
   healthCheckPath: /minio/health/live
   runtime: image
+  # MinIO no longer publishes Docker images, and docker.io/minio/minio is gone.
+  # This is a community build of the last official MinIO release.
   image:
-    url: docker.io/minio/minio:latest
+    url: ghcr.io/coollabsio/minio:RELEASE.2025-10-15T17-29-55Z
   dockerCommand: minio server /data --address $HOST:$PORT --console-address $HOST:$CONSOLE_PORT
   # Use the following 'dockerCommand' if removing the 'minio-console'
   # web service
